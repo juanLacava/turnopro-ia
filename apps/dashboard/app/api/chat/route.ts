@@ -122,7 +122,7 @@ export async function POST(req: Request) {
   for (let i = history.length - 1; i >= 0; i--) {
     const m = history[i];
     if (m.role === "assistant") {
-      const match = m.content.match(/__PROPUESTA__(\{.*?\})__/s);
+      const match = m.content.match(/__PROPUESTA__(\{[\s\S]*?\})__/);
       if (match) {
         try {
           proposedAction = JSON.parse(match[1]);

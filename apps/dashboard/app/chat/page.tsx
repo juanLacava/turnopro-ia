@@ -99,7 +99,7 @@ export default function ChatPage() {
                 }`}
               >
                 <div className="whitespace-pre-wrap">
-                  {m.content.replace(/__PROPUESTA__\{.*?\}__/gs, "").trim()}
+                  {m.content.replace(/__PROPUESTA__\{[\s\S]*?\}__/g, "").trim()}
                 </div>
                 {m.meta?.intent && (
                   <div className="text-xs opacity-60 mt-1">
